@@ -445,7 +445,7 @@ class SortMenu(QObject):
         if section != self._column:
             return
         x = self._header.sectionViewportPosition(section)
-        self.menu().exec_(self._header.mapToGlobal(QPoint(x, self._header.height())))
+        self.menu().exec(self._header.mapToGlobal(QPoint(x, self._header.height())))
 
     def _update_label(self) -> None:
         names = dict(self._options)
