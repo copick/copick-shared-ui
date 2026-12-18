@@ -6,28 +6,16 @@ object type. Clicking a button emits a signal to navigate to the tool form.
 
 from typing import Any, List, Optional
 
-try:
-    from qtpy.QtCore import Qt, Signal
-    from qtpy.QtWidgets import (
-        QHBoxLayout,
-        QLabel,
-        QPushButton,
-        QScrollArea,
-        QSizePolicy,
-        QVBoxLayout,
-        QWidget,
-    )
-except ImportError:
-    from Qt.QtCore import Qt, Signal
-    from Qt.QtWidgets import (
-        QHBoxLayout,
-        QLabel,
-        QPushButton,
-        QScrollArea,
-        QSizePolicy,
-        QVBoxLayout,
-        QWidget,
-    )
+from qtpy.QtCore import Qt, Signal
+from qtpy.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QScrollArea,
+    QSizePolicy,
+    QVBoxLayout,
+    QWidget,
+)
 
 from copick_shared_ui.core.click_schema import CommandSchema, get_applicable_commands
 

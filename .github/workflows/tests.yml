@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    name: pytest (${{ matrix.qt }}, py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12"]
+        # napari supports all of these; ChimeraX uses PyQt6 (<= 1.12) or PySide6 (>= 1.13).
+        qt: [pyqt5, pyqt6, pyside6]
+    env:
+      QT_API: ${{ matrix.qt }}
+      PYTEST_QT_API: ${{ matrix.qt }}
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          activate-environment: true
+      - uses: tlambert03/setup-qt-libs@v1
+      - name: Install
+        run: uv pip install -e . pytest pytest-qt ${{ matrix.qt }}
+      - name: Test
+        run: python -m pytest -v tests

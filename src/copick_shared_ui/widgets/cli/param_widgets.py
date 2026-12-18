@@ -7,34 +7,19 @@ command form can read and write parameter values generically.
 from contextlib import suppress
 from typing import Any, Callable, List, Optional, Tuple
 
-try:
-    from qtpy.QtCore import Qt
-    from qtpy.QtWidgets import (
-        QCheckBox,
-        QComboBox,
-        QDoubleSpinBox,
-        QFileDialog,
-        QHBoxLayout,
-        QLineEdit,
-        QPushButton,
-        QSizePolicy,
-        QSpinBox,
-        QWidget,
-    )
-except ImportError:
-    from Qt.QtCore import Qt
-    from Qt.QtWidgets import (
-        QCheckBox,
-        QComboBox,
-        QDoubleSpinBox,
-        QFileDialog,
-        QHBoxLayout,
-        QLineEdit,
-        QPushButton,
-        QSizePolicy,
-        QSpinBox,
-        QWidget,
-    )
+from qtpy.QtCore import Qt
+from qtpy.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QDoubleSpinBox,
+    QFileDialog,
+    QHBoxLayout,
+    QLineEdit,
+    QPushButton,
+    QSizePolicy,
+    QSpinBox,
+    QWidget,
+)
 
 from copick_shared_ui.core.click_schema import ParamSchema
 from copick_shared_ui.core.models import AbstractCLIContextInterface

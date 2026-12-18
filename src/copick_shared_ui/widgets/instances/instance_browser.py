@@ -8,7 +8,7 @@ caption with its numbers (``245 pts · score 0.93``, ``1.42 µm · catmull-rom``
 
 from typing import Callable, Iterable, List, Optional, Set
 
-from qtpy.QtCore import Qt, Signal
+from qtpy.QtCore import QItemSelectionModel, Qt, Signal
 from qtpy.QtGui import QBrush, QColor
 from qtpy.QtWidgets import (
     QAbstractButton,
@@ -287,7 +287,10 @@ class InstanceBrowserWidget(QWidget):
         for k in keys:
             row = self._table_row_of(k)
             if row is not None:
-                selection.select(model.index(row, _COL_MAIN), selection.Select | selection.Rows)
+                selection.select(
+                    model.index(row, _COL_MAIN),
+                    QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows,
+                )
         self._updating = updating
         if emit:
             self.selection_changed.emit(self.selected_keys())
