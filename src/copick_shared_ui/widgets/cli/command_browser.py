@@ -6,30 +6,17 @@ with an auto-generated form panel for the selected command.
 
 from typing import Dict, List, Optional
 
-try:
-    from qtpy.QtCore import Qt
-    from qtpy.QtWidgets import (
-        QHBoxLayout,
-        QLabel,
-        QLineEdit,
-        QSplitter,
-        QTreeWidget,
-        QTreeWidgetItem,
-        QVBoxLayout,
-        QWidget,
-    )
-except ImportError:
-    from Qt.QtCore import Qt
-    from Qt.QtWidgets import (
-        QHBoxLayout,
-        QLabel,
-        QLineEdit,
-        QSplitter,
-        QTreeWidget,
-        QTreeWidgetItem,
-        QVBoxLayout,
-        QWidget,
-    )
+from qtpy.QtCore import Qt
+from qtpy.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QSplitter,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
 
 from copick_shared_ui.core.click_schema import CommandSchema, discover_commands_by_category
 from copick_shared_ui.core.models import (

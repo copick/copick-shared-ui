@@ -6,38 +6,21 @@ from project data, while still supporting raw URI editing and patterns.
 
 from typing import Any, Callable, List, Optional, Tuple
 
-try:
-    from qtpy.QtCore import QPoint, QRect, Qt
-    from qtpy.QtWidgets import (
-        QApplication,
-        QComboBox,
-        QDialog,
-        QFormLayout,
-        QHBoxLayout,
-        QLabel,
-        QLineEdit,
-        QPushButton,
-        QSizePolicy,
-        QToolButton,
-        QVBoxLayout,
-        QWidget,
-    )
-except ImportError:
-    from Qt.QtCore import QPoint, QRect, Qt
-    from Qt.QtWidgets import (
-        QApplication,
-        QComboBox,
-        QDialog,
-        QFormLayout,
-        QHBoxLayout,
-        QLabel,
-        QLineEdit,
-        QPushButton,
-        QSizePolicy,
-        QToolButton,
-        QVBoxLayout,
-        QWidget,
-    )
+from qtpy.QtCore import QPoint, QRect, Qt
+from qtpy.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QDialog,
+    QFormLayout,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QSizePolicy,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 from copick_shared_ui.core.click_schema import URIParamMeta
 from copick_shared_ui.core.models import AbstractCLIContextInterface
@@ -365,7 +348,7 @@ class CopickURIWidget(QWidget):
             pos.setY(screen_rect.top())
 
         popup.move(pos)
-        if popup.exec_() == QDialog.Accepted:
+        if popup.exec() == QDialog.Accepted:
             result = popup.get_result()
             if result is not None:
                 self.line_edit.setText(result)
