@@ -158,14 +158,10 @@ class AbstractImageInterface(ABC):
         try:
             import numpy as np
 
-            # Try to import Qt modules - prefer qtpy for napari compatibility
             try:
                 from qtpy.QtGui import QImage, QPixmap
             except ImportError:
-                try:
-                    from Qt.QtGui import QImage, QPixmap
-                except ImportError:
-                    return None
+                return None
 
             if array.ndim == 2:
                 # Grayscale image

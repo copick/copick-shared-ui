@@ -6,7 +6,7 @@ from copick_shared_ui.core.thumbnail_cache import ImageInterface
 
 
 class QtImageInterface(ImageInterface):
-    """Qt-based image interface for thumbnail caching (works with both qtpy and Qt)."""
+    """Qt-based image interface for thumbnail caching (via qtpy; works in napari and ChimeraX)."""
 
     def __init__(self):
         """Initialize the Qt image interface."""
@@ -15,23 +15,15 @@ class QtImageInterface(ImageInterface):
         self._setup_qt()
 
     def _setup_qt(self) -> None:
-        """Set up Qt imports - try qtpy first, then Qt."""
+        """Set up Qt imports through qtpy (PyQt5/6 or PySide2/6)."""
         try:
-            # Try qtpy first (napari compatibility)
             from qtpy.QtGui import QPixmap
 
             self._QPixmap = QPixmap
             self._qt_available = True
         except ImportError:
-            try:
-                # Fall back to Qt (ChimeraX)
-                from Qt.QtGui import QPixmap
-
-                self._QPixmap = QPixmap
-                self._qt_available = True
-            except ImportError:
-                print("❌ No Qt interface available")
-                self._qt_available = False
+            print("❌ No Qt interface available")
+            self._qt_available = False
 
     def save_image(self, image: Any, path: str, format: str = "PNG") -> bool:
         """Save a QPixmap to disk.

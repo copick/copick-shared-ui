@@ -6,40 +6,22 @@ background execution, and output display.
 
 from typing import Any, Callable, Dict, Optional, Tuple
 
-try:
-    from qtpy.QtCore import QPoint, Qt, Signal
-    from qtpy.QtWidgets import (
-        QApplication,
-        QFormLayout,
-        QFrame,
-        QGroupBox,
-        QHBoxLayout,
-        QLabel,
-        QProgressBar,
-        QPushButton,
-        QScrollArea,
-        QTextEdit,
-        QToolButton,
-        QVBoxLayout,
-        QWidget,
-    )
-except ImportError:
-    from Qt.QtCore import QPoint, Qt, Signal
-    from Qt.QtWidgets import (
-        QApplication,
-        QFormLayout,
-        QFrame,
-        QGroupBox,
-        QHBoxLayout,
-        QLabel,
-        QProgressBar,
-        QPushButton,
-        QScrollArea,
-        QTextEdit,
-        QToolButton,
-        QVBoxLayout,
-        QWidget,
-    )
+from qtpy.QtCore import QPoint, Qt, Signal
+from qtpy.QtWidgets import (
+    QApplication,
+    QFormLayout,
+    QFrame,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QProgressBar,
+    QPushButton,
+    QScrollArea,
+    QTextEdit,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 from copick_shared_ui.core.click_schema import _HIDDEN_PARAMS, CommandSchema, ParamSchema
 from copick_shared_ui.core.models import (
