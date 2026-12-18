@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/copick/copick-shared-ui/compare/copick-shared-ui-v0.8.1...copick-shared-ui-v0.9.0) (2026-12-18)
+
+
+### ✨ Features
+
+* support PySide6 backends (ChimeraX 1.13) ([#111](https://github.com/copick/copick-shared-ui/issues/111)) ([c850c84](https://github.com/copick/copick-shared-ui/commit/c850c8491970039881c6e7cec98ba8280c510365))
+
+
+### 🐞 Bug Fixes
+
+* bump dependencies ([#98](https://github.com/copick/copick-shared-ui/issues/98)) ([0e50a7a](https://github.com/copick/copick-shared-ui/commit/0e50a7a05cc2251f582dc897fc78c0bc516fc1f8))
+
 ## [0.8.1](https://github.com/copick/copick-shared-ui/compare/copick-shared-ui-v0.8.0...copick-shared-ui-v0.8.1) (2026-10-15)
 
 
